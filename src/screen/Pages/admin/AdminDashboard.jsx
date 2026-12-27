@@ -14,10 +14,12 @@ import ProgressReview from './ProgressReview';
 import TeamChat from './TeamChat';
 import DailyDiary from './DailyDiary';
 import StaffProfile from './StaffProfile';
+import Accounts, { MoneyOverview, ProjectMoney } from './Accounts';
+import MyMoney from './MyMoney';
 import UserAvatar from '../../../components/glass/UserAvatar';
 import NotificationBell, { TEAM_FILTERS } from '../client/NotificationBell';
 import Attachments, { PendingFiles } from '../../../components/glass/Attachments';
-import { IoAttach, IoBookOutline, IoPersonCircleOutline } from 'react-icons/io5';
+import { IoAttach, IoBookOutline, IoPersonCircleOutline, IoCalculatorOutline, IoWalletOutline } from 'react-icons/io5';
 import { IoShieldCheckmarkOutline as FiShield } from 'react-icons/io5';
 import {
   IoGridOutline as FiGrid, IoCartOutline as FiShoppingCart, IoCubeOutline as FiPackage, IoChatbubbleEllipsesOutline as FiMessageSquare, IoPeopleOutline as FiUsers, IoSearchOutline as FiSearch, IoLogOutOutline as FiLogOut, IoChatbubblesOutline as FiMessageCircle,
@@ -118,17 +120,19 @@ export default function AdminDashboard() {
   ] : [];
 
   const allNav = [
-    { id:'overview',  icon:<FiGrid/>,          label:'Overview',        perm:'overview.view' },
+    { id:'overview',  icon:<FiGrid/>,          label:'Overview',        perm:['overview.view', 'accounts.manage'] },
     { id:'orders',    icon:<FiShoppingCart/>,  label:'Orders & Trials', group:'Sales',      perm:'orders.view' },
     { id:'packages',  icon:<FiPackage/>,       label:'Projects',        group:'Sales',      perm:'packages.view' },
+    { id:'accounts',  icon:<IoCalculatorOutline/>, label:'Accounts',    group:'Finance',    perm:'accounts.manage' },
     { id:'users',     icon:<FiUsers/>,         label:'Users',           group:'Engagement', perm:'users.view' },
     { id:'messages',  icon:<FiMessageSquare/>, label:'Messages',        group:'Engagement', perm:'messages.view' },
     { id:'team-chat', icon:<FiMessageCircle/>, label:'Team Chat',       group:'Team',       team:true },
     { id:'diary',     icon:<IoBookOutline/>,   label:'Daily Diary',     group:'Team',       team:true },
     { id:'staff',     icon:<FiShield/>,        label:'Staff & Roles',   group:'Team',       admin:true },
     { id:'profile',   icon:<IoPersonCircleOutline/>, label:'My Profile', group:'Account',    team:true },
+    { id:'my-money',  icon:<IoWalletOutline/>, label:'My Money',        group:'Account',    team:true },
   ];
-  const navItems = allNav.filter((n) => (n.team ? true : n.admin ? access?.isAdmin : can(n.perm)));
+  const navItems = allNav.filter((n) => (n.team ? true : n.admin ? access?.isAdmin : [].concat(n.perm).some(can)));
   useEffect(() => {
     if (access && navItems.length && !navItems.some((n) => n.id === tab)) setTab(navItems[0].id);
   }, [access, tab]);
@@ -205,6 +209,7 @@ export default function AdminDashboard() {
               <span>You can access: {navItems.map((n) => n.label).join(' · ')}</span>
             </div>
           )}
+          {tab==='overview' && can('accounts.manage') && <MoneyOverview onOpen={() => setTab('accounts')}/>}
           {tab==='overview' && can('orders.view') && <AdminInsights userStats={stats} onOpenOrder={openOrders}/>}
           {tab==='overview' && can('users.view') && <AdminOverview recent={recent} openUsers={openUsers} onRefresh={fetchAll}/>}
           {tab==='messages' && <div className={can('messages.reply') ? '' : 'adm-readonly'}><AdminMessages convs={convs} onRefresh={fetchAll} focus={focusChat}/></div>}
@@ -215,6 +220,8 @@ export default function AdminDashboard() {
           {tab==='team-chat' && <TeamChat me={user} onUnread={setChatUnread}/>}
           {tab==='diary'    && <DailyDiary/>}
           {tab==='profile'  && <StaffProfile access={access}/>}
+          {tab==='accounts' && can('accounts.manage') && <Accounts/>}
+          {tab==='my-money' && <MyMoney/>}
           {navItems.length === 0 && <div className="ord-empty">Your role has no access yet. Ask an admin to give your role permissions.</div>}
         </div>
       </main>
@@ -628,6 +635,9 @@ function AdminPackages({ pkgs, onRefresh, canManage = true, can = () => true, is
                 <ProjectInvoices pkg={selPkg} canManage={isAdmin || (can('invoices.manage') && selPkg.canLead)}
                   onAdd={() => setModal('invoice')} onChanged={reloadPkg} toast={showToast} />
               )}
+
+              {/* Money card: client payments − staff payments − expenses */}
+              {can('accounts.manage') && <ProjectMoney key={`pm-${selPkg._id}`} pkg={selPkg} toast={showToast} />}
 
               {/* Agreements card */}
               {can('agreements.view') && <div className="adm-detail-card">

@@ -6,6 +6,7 @@ import {
 } from 'react-icons/io5';
 import { useAuth } from '../../../context/AuthContext';
 import { userAPI, assetUrl } from '../../services/api';
+import MyPayments from './MyPayments';
 import './StaffProfile.css';
 
 const OK_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
@@ -203,6 +204,8 @@ export default function StaffProfile({ access }) {
           <b>{pct}%</b><small>complete</small>
         </div>
       </section>
+
+      {!isAdmin && <MyPayments />}
 
       <form className="sp-form" onSubmit={save}>
         <Section icon={<IoPersonOutline />} title="Personal details" sub="How the team sees and reaches you">

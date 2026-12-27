@@ -38,6 +38,7 @@ export const setUserAuth = (token, user) => {
   if (user)  localStorage.setItem('currentUser', JSON.stringify(user));
 };
 export const clearUserAuth = () => {
+  moneyPass = null; // locks My money
   localStorage.removeItem('token');
   localStorage.removeItem('currentUser');
 };
@@ -251,6 +252,40 @@ export const diaryAPI = {
   remove:   (id)       => api.delete(`/diary/${id}`),
   team:     (params)   => api.get('/diary/team', { params }),
   filePath: (id, fid)  => `/diary/${id}/files/${fid}`,
+};
+
+// Company accounts (admin, General Manager, Project Manager) and each person's own payments
+export const accountsAPI = {
+  summary:     (params)     => api.get('/accounts/summary', { params }),
+  options:     ()           => api.get('/accounts/options'),
+  entries:     (params)     => api.get('/accounts/entries', { params }),
+  record:      (data)       => api.post('/accounts/entries', data),
+  cancel:      (id, reason) => api.post(`/accounts/entries/${id}/void`, { reason }),
+  project:     (id)         => api.get(`/accounts/projects/${id}`),
+  chart:       ()           => api.get('/accounts/chart'),
+  addAccount:  (data)       => api.post('/accounts/chart', data),
+  editAccount: (id, data)   => api.put(`/accounts/chart/${id}`, data),
+  myPayments:  ()           => api.get('/accounts/my-payments'),
+};
+
+// My money: private notes of the signed-in person. After the PIN the server gives a pass that is kept
+// only in this page's memory, so a refresh or sign-out locks it again.
+let moneyPass = null;
+const mine = (c = {}) => ({ ...c, headers: moneyPass ? { 'X-Money-Pass': moneyPass } : {} });
+const keepPass = (r) => { moneyPass = r.data.pass || null; return r; };
+export const myMoneyAPI = {
+  get:            (month)    => api.get('/my-money', mine({ params: { month } })),
+  addEntry:       (data)     => api.post('/my-money/entries', data, mine()),
+  editEntry:      (id, data) => api.put(`/my-money/entries/${id}`, data, mine()),
+  removeEntry:    (id)       => api.delete(`/my-money/entries/${id}`, mine()),
+  addSchedule:    (data)     => api.post('/my-money/schedules', data, mine()),
+  editSchedule:   (id, data) => api.put(`/my-money/schedules/${id}`, data, mine()),
+  removeSchedule: (id)       => api.delete(`/my-money/schedules/${id}`, mine()),
+  done:           (id, due)  => api.post(`/my-money/schedules/${id}/done`, { due }, mine()),
+  unlock:         (pin)      => api.post('/my-money/unlock', { pin }).then(keepPass),
+  setPin:         (data)     => api.put('/my-money/pin', data).then(keepPass),
+  erase:          ()         => api.delete('/my-money', { data: { confirm: 'DELETE' } }).then(keepPass),
+  lock:           ()         => { moneyPass = null; },
 };
 
 export default api;

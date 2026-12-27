@@ -266,6 +266,8 @@ function TeamTab({ roles, catalog, staff, setStaff, reload, flash }) {
 }
 
 /* ───────────── Roles & access ───────────── */
+// Some access can only ever be given to certain roles (the server refuses it for others)
+const allowed = (p, roleKey) => !p.onlyRoles || p.onlyRoles.includes(roleKey);
 const same = (a = [], b = []) => [...a].sort().join() === [...b].sort().join();
 const groupBy = (catalog) => Object.entries(catalog.reduce((g, p) => { (g[p.group] = g[p.group] || []).push(p); return g; }, {}));
 
@@ -294,7 +296,8 @@ function RoleForm({ role, roles, catalog, startPerms, onClose, onSaved }) {
   const [err, setErr] = useState('');
   const [confirmDel, setConfirmDel] = useState(false);
   const set = (k, v) => { setErr(''); setF((x) => ({ ...x, [k]: v })); };
-  const all = f.permissions.length === catalog.length;
+  const offered = catalog.filter((p) => allowed(p, role?.key));
+  const all = offered.every((p) => f.permissions.includes(p.key));
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
@@ -346,10 +349,10 @@ function RoleForm({ role, roles, catalog, startPerms, onClose, onSaved }) {
 
         <div className="sf-block">
           <div className="sf-access-head">
-            <h4>Access <em>{f.permissions.length} of {catalog.length}</em></h4>
-            <button type="button" className="ord-btn" onClick={() => set('permissions', all ? [] : catalog.map((p) => p.key))}>{all ? 'Turn all off' : 'Turn all on'}</button>
+            <h4>Access <em>{offered.filter((p) => f.permissions.includes(p.key)).length} of {offered.length}</em></h4>
+            <button type="button" className="ord-btn" onClick={() => set('permissions', all ? [] : offered.map((p) => p.key))}>{all ? 'Turn all off' : 'Turn all on'}</button>
           </div>
-          {groupBy(catalog).map(([g, perms]) => (
+          {groupBy(offered).map(([g, perms]) => (
             <fieldset className="sf-perm-group" key={g}>
               <legend>{g}</legend>
               {perms.map((p) => (
@@ -459,6 +462,7 @@ function RolesTab({ roles, catalog, reload, flash }) {
                     <td><b className="sf-perm">{p.label}{p.sensitive && <Sensitive />}</b><code className="sf-key">{p.key}</code></td>
                     <td className="sf-col"><span className="sf-check is-on is-locked" title="Admins always have full access"><IoLockClosed /></span></td>
                     {roles.map((r) => {
+                      if (!allowed(p, r.key)) return <td key={r.key} className="sf-col"><span className="sf-check is-locked is-off" title="Only for the Project Manager and General Manager">—</span></td>;
                       const on = permsOf(r).includes(p.key);
                       return (
                         <td key={r.key} className="sf-col">

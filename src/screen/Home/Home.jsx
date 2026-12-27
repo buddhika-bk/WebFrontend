@@ -26,6 +26,7 @@ import { GlassBackdrop, SectionHead, TiltCard } from '../../components/glass/Gla
 import useStartProject from '../../components/useStartProject';
 import { useReveal } from '../../components/glass/motion';
 import FeaturedSystems from '../../components/FeaturedSystems';
+import { CashveroTeaser } from '../Pages/cashvero/CashveroPublic';
 import DemoShowcase from '../../components/DemoShowcase';
 import CreativeStudio from '../../components/glass/CreativeStudio';
 import HeroScene from '../../components/glass/HeroScene';
@@ -355,6 +356,9 @@ const Home = () => {
 
       {/* ═════════════ PRODUCTS ═════════════ */}
       <FeaturedSystems />
+
+      {/* ═════════════ CASHVERO BOOK — free for every account ═════════════ */}
+      <CashveroTeaser />
 
       {/* ═════════════ WEBSITE DEMOS ═════════════ */}
       <DemoShowcase

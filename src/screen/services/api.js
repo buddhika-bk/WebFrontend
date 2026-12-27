@@ -38,7 +38,7 @@ export const setUserAuth = (token, user) => {
   if (user)  localStorage.setItem('currentUser', JSON.stringify(user));
 };
 export const clearUserAuth = () => {
-  moneyPass = null; // locks My money
+  moneyPass = null; // locks Cashvero
   localStorage.removeItem('token');
   localStorage.removeItem('currentUser');
 };
@@ -266,9 +266,10 @@ export const accountsAPI = {
   addAccount:  (data)       => api.post('/accounts/chart', data),
   editAccount: (id, data)   => api.put(`/accounts/chart/${id}`, data),
   myPayments:  ()           => api.get('/accounts/my-payments'),
+  answer:      (id, received, note) => api.post(`/accounts/my-payments/${id}/answer`, { received, note }),
 };
 
-// My money: private notes of the signed-in person. After the PIN the server gives a pass that is kept
+// Cashvero: private money notes of the signed-in person. After the PIN the server gives a pass that is kept
 // only in this page's memory, so a refresh or sign-out locks it again.
 let moneyPass = null;
 const mine = (c = {}) => ({ ...c, headers: moneyPass ? { 'X-Money-Pass': moneyPass } : {} });
@@ -282,6 +283,16 @@ export const myMoneyAPI = {
   editSchedule:   (id, data) => api.put(`/my-money/schedules/${id}`, data, mine()),
   removeSchedule: (id)       => api.delete(`/my-money/schedules/${id}`, mine()),
   done:           (id, due)  => api.post(`/my-money/schedules/${id}/done`, { due }, mine()),
+  all:            ()         => api.get('/my-money/entries', mine()),
+  setBudget:      (category, amount) => api.put('/my-money/budgets', { category, amount }, mine()),
+  addGoal:        (data)     => api.post('/my-money/goals', data, mine()),
+  editGoal:       (id, data) => api.put(`/my-money/goals/${id}`, data, mine()),
+  removeGoal:     (id)       => api.delete(`/my-money/goals/${id}`, mine()),
+  moveGoal:       (id, data) => api.post(`/my-money/goals/${id}/move`, data, mine()),
+  addDebt:        (data)     => api.post('/my-money/debts', data, mine()),
+  editDebt:       (id, data) => api.put(`/my-money/debts/${id}`, data, mine()),
+  removeDebt:     (id)       => api.delete(`/my-money/debts/${id}`, mine()),
+  payDebt:        (id, data) => api.post(`/my-money/debts/${id}/pay`, data, mine()),
   unlock:         (pin)      => api.post('/my-money/unlock', { pin }).then(keepPass),
   setPin:         (data)     => api.put('/my-money/pin', data).then(keepPass),
   erase:          ()         => api.delete('/my-money', { data: { confirm: 'DELETE' } }).then(keepPass),

@@ -7,6 +7,7 @@ import { packagesAPI, chatAPI, ordersAPI, notificationsAPI } from '../../service
 import UserAvatar, { nameOf } from '../../../components/glass/UserAvatar';
 import { Donut, ProgressBars, LineChart, Ring } from './Charts';
 import { TYPE_ICON, timeAgo } from './NotificationBell';
+import { CashveroCard } from '../cashvero/Cashvero';
 import './client.css';
 
 export const PROJECT_STATUS = {
@@ -131,6 +132,8 @@ export default function ClientOverview({ user, kind = 'business' }) {
           ))}
         </div>
       )}
+
+      <CashveroCard onOpen={() => go('my-money')} />
 
       <div className="cv-grid">
         {/* Project status pie */}

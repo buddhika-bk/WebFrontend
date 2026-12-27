@@ -36,6 +36,7 @@ const MORE = [
   { label: 'RestoMaster', path: '/restomaster', logo: 'restomaster', hint: 'Restaurant product' },
   { label: 'Webpoint One', path: '/webpoint-one', logo: 'webpoint-one', hint: 'ERP product' },
   { label: 'LMS System', path: '/webpoint-lms', logo: 'webpoint-lms', hint: 'School product' },
+  { label: 'Cashvero', path: '/cashvero', logo: 'cashvero', hint: 'Free money notebook' },
 ];
 
 function Header() {
@@ -48,7 +49,7 @@ function Header() {
   const { user, logout, isAuthenticated } = useAuth();
 
   // service sub-pages light up the Services tab
-  const SERVICE_PAGES = ['/pos-system', '/systems', '/webservice', '/digital-solution', '/mint-pos', '/salonflow', '/restomaster'];
+  const SERVICE_PAGES = ['/pos-system', '/systems', '/webservice', '/digital-solution', '/mint-pos', '/salonflow', '/restomaster', '/cashvero'];
   const navPath = SERVICE_PAGES.some((p) => pathname.startsWith(p)) ? '/service' : pathname;
   const activeIndex = NAV.findIndex((n) => navPath.startsWith(n.path));
   const isDemo = pathname.toLowerCase().startsWith("/demo");

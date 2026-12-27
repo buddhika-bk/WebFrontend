@@ -4,6 +4,7 @@ import {
   IoMailOutline, IoPersonOutline, IoCallOutline, IoBusinessOutline, IoStorefrontOutline, IoPeopleOutline,
 } from 'react-icons/io5';
 import { useAuth } from '../../../context/AuthContext';
+import { CASHVERO, dashboardFor, nextFromUrl, withNext } from '../cashvero/brand';
 import AuthShell, { Field, PasswordField, SubmitButton, AuthAlert, AuthSwitch } from './AuthShell';
 
 const INDUSTRIES = ['Retail / shop', 'Restaurant / café', 'Salon / spa', 'Education / training', 'Pharmacy', 'Hardware',
@@ -14,7 +15,7 @@ const Register = () => {
   const { register, error } = useAuth();
   const [userType, setUserType] = useState('personal');
   const [loading, setLoading] = useState(false);
-  const toServices = new URLSearchParams(window.location.search).get('next') === 'services';
+  const next = nextFromUrl(); const cashvero = next === 'cashvero';
   const [localError, setLocalError] = useState('');
   const [formData, setFormData] = useState({
     email: '',
@@ -46,7 +47,7 @@ const Register = () => {
         : { businessDetails: formData.businessDetails }),
     });
     setLoading(false);
-    if (result.success) navigate(`/${userType === 'personal' ? 'personal' : 'business'}/dashboard${toServices ? '?tab=service-packages' : ''}`);
+    if (result.success) navigate(dashboardFor(userType, next));
   };
 
   const p = formData.personalDetails;
@@ -55,7 +56,12 @@ const Register = () => {
   return (
     <AuthShell
       wide
-      brand={{
+      brand={cashvero ? {
+        eyebrow: 'Free account',
+        title: <>Open your free <em>{CASHVERO}</em></>,
+        text: 'Make a free account and start writing. No card and no bank details needed.',
+        points: ['Spending, bills, savings and lending in one place', 'Private: only you can open your notes', 'Works on your phone and computer'],
+      } : {
         eyebrow: 'Free account',
         title: <>Start your <em>14-day free trial</em> today</>,
         text: 'Create an account to try Mint POS, RestoMaster, SalonFlow, Webpoint One or LMS System — no card needed.',
@@ -63,7 +69,7 @@ const Register = () => {
       }}
       badge="Create account"
       title="Join WebPoint Lanka"
-      subtitle="It takes less than a minute."
+      subtitle={cashvero ? `${CASHVERO} opens right after this.` : 'It takes less than a minute.'}
     >
       <div className={`wpa-seg ${userType === 'business' ? 'is-business' : ''}`} role="tablist" aria-label="Account type">
         <span className="wpa-seg-pill" aria-hidden="true" />
@@ -126,7 +132,7 @@ const Register = () => {
         <AuthAlert>{localError || error}</AuthAlert>
 
         <SubmitButton loading={loading}>Create account</SubmitButton>
-        <AuthSwitch text="Already have an account?" to={toServices ? '/login?next=services' : '/login'} link="Sign in" />
+        <AuthSwitch text="Already have an account?" to={withNext('/login', next)} link="Sign in" />
       </form>
     </AuthShell>
   );

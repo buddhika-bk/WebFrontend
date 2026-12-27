@@ -5,6 +5,7 @@ import { Drawer, Field, METHODS, MonthBars, Shares, errText, lkr, niceDay, signe
 import RecordMoney from './RecordMoney';
 
 const KIND = { income: 'Income', expense: 'Expense', 'staff-payment': 'Staff payment', transfer: 'Move' };
+const STATE = { waiting: 'Waiting for staff to confirm', received: 'Received', missing: 'Not received' };
 const TYPES = { asset: 'Money we have', income: 'Income', expense: 'Expenses', liability: 'Money we owe', equity: "Owner's money" };
 const toneOf = (n) => (n < 0 ? 'is-bad' : 'is-good');
 const pad = (n) => String(n).padStart(2, '0');
@@ -67,6 +68,7 @@ export function EntryRows({ entries, onChanged, hideProject }) {
           <div><b>{title(e)}</b>
             <small>{[KIND[e.kind], !hideProject && e.project?.title, e.kind !== 'transfer' && e.money?.name, METHODS[e.method], e.reference && `Ref ${e.reference}`].filter(Boolean).join(', ')}</small>
             {e.note && <p>{e.note}</p>}
+            {e.state && !e.voided && <p className={`mo-state is-${e.state}`}>{e.state === 'received' ? `Received, confirmed by ${e.staff?.name}` : e.state === 'missing' ? `${e.staff?.name} says it did not arrive${e.stateNote ? `: ${e.stateNote}` : ''}` : STATE.waiting}</p>}
             {e.voided ? <p className="is-bad">Cancelled by {e.voided.by}: {e.voided.reason}</p> : <small className="mo-dim">{e.no}, recorded by {e.by || 'the system'}</small>}
           </div>
           <span className={`mo-amt ${e.kind === 'income' ? 'is-good' : ''}`}>{e.kind === 'income' ? '+' : e.kind === 'transfer' ? '' : '−'}{lkr(e.amount)}</span>
@@ -83,7 +85,7 @@ export function EntryRows({ entries, onChanged, hideProject }) {
 }
 
 function Transactions({ version, project = '', onChanged }) {
-  const [f, setF] = useState({ kind: '', project, q: '', page: 1 });
+  const [f, setF] = useState({ kind: '', state: '', project, q: '', page: 1 });
   const [typed, setTyped] = useState('');
   const [data, setData] = useState(null);
   const [projects, setProjects] = useState([]);
@@ -99,7 +101,7 @@ function Transactions({ version, project = '', onChanged }) {
     <section className="mo-card">
       <div className="mo-filters">
         <label className="mo-search"><IoSearchOutline /><input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Search name, project, reference" aria-label="Search entries" /></label>
-        <select aria-label="Type" value={f.kind} onChange={(e) => setF({ ...f, kind: e.target.value, page: 1 })}><option value="">All types</option>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+        <select aria-label="Type" value={f.state ? `s:${f.state}` : f.kind} onChange={(e) => { const v = e.target.value; setF({ ...f, kind: v.startsWith('s:') ? '' : v, state: v.startsWith('s:') ? v.slice(2) : '', page: 1 }); }}><option value="">All types</option>{Object.entries(KIND).map(([k, v]) => <option key={k} value={k}>{v}</option>)}<optgroup label="Staff payments"><option value="s:waiting">Not confirmed yet</option><option value="s:missing">Not received</option><option value="s:received">Received</option></optgroup></select>
         <select aria-label="Project" value={f.project} onChange={(e) => setF({ ...f, project: e.target.value, page: 1 })}><option value="">All projects</option>{projects.map((p) => <option key={p._id} value={p._id}>{p.title}</option>)}</select>
       </div>
       {err ? <p className="mo-err">{err}</p> : !data ? <p className="mo-empty">Loading…</p> : !data.entries.length ? <p className="mo-empty">No entries match. Use “Record money” to add one.</p> : <EntryRows entries={data.entries} onChanged={onChanged} />}
@@ -186,7 +188,7 @@ export default function Accounts() {
         </section>
         <div className="mo-two">
           <section className="mo-card"><div className="mo-head"><h3>Last 6 months</h3></div><MonthBars months={data.months} /></section>
-          <section className="mo-card"><div className="mo-head"><h3>Paid to staff</h3></div><Shares rows={data.staff.map((s) => ({ ...s, sub: `${s.payments} payment${s.payments === 1 ? '' : 's'}, last ${niceDay(s.last)}` }))} empty="No staff payments in this period." /></section>
+          <section className="mo-card"><div className="mo-head"><h3>Paid to staff</h3></div><Shares rows={data.staff.map((s) => ({ ...s, sub: `${s.payments} payment${s.payments === 1 ? '' : 's'}, last ${niceDay(s.last)}${s.missing ? `, ${s.missing} not received` : ''}${s.waiting ? `, ${s.waiting} not confirmed` : ''}` }))} empty="No staff payments in this period." /></section>
         </div>
         <section className="mo-card"><div className="mo-head"><h3>Projects</h3></div><ProjectRows projects={data.projects} onOpen={(id) => { setProject(id); setTab('entries'); }} /></section>
         <section className="mo-card"><div className="mo-head"><h3>Expenses by account</h3></div><Shares rows={data.expenses} empty="No expenses in this period." /></section>

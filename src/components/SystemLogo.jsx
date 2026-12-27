@@ -3,6 +3,7 @@ const FILES = {
   salonflow: '/images/logos/salonflow.svg',
   restomaster: '/images/logos/restomaster.svg',
   'webpoint-one': '/images/logos/webpoint-one.svg',
+  'cashvero': '/images/cashvero/mark.svg',
   'webpoint-lms': '/images/lms-system/mark.webp',
 };
 

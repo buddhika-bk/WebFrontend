@@ -2,16 +2,15 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { IoMailOutline } from 'react-icons/io5';
 import { useAuth } from '../../../context/AuthContext';
+import { CASHVERO, dashboardFor, nextFromUrl, withNext } from '../cashvero/brand';
 import AuthShell, { Field, PasswordField, SubmitButton, AuthAlert, AuthSwitch } from './AuthShell';
-
-const HOME = { personal: '/personal/dashboard', business: '/business/dashboard', admin: '/admin/dashboard', staff: '/admin/dashboard' };
 
 const Login = () => {
   const navigate = useNavigate();
   const { login, error } = useAuth();
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [loading, setLoading] = useState(false);
-  const next = new URLSearchParams(window.location.search).get('next');
+  const next = nextFromUrl();
 
   const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
@@ -21,10 +20,8 @@ const Login = () => {
     const result = await login(formData.email, formData.password);
     setLoading(false);
     if (!result.success) return;
-    // Came from a "Start your project" / "Choose plan" button: go straight to the dashboard's Services tab
-    const t = result.user.userType;
-    if (next === 'services' && (t === 'personal' || t === 'business')) navigate(`/${t}/dashboard?tab=service-packages`);
-    else navigate(HOME[t] || '/home');
+    // Came from "Start your project" or the Cashvero page: the dashboard opens on that tab
+    navigate(dashboardFor(result.user.userType, next));
   };
 
   return (
@@ -37,7 +34,7 @@ const Login = () => {
       }}
       badge="Welcome back"
       title="Sign in to your account"
-      subtitle="Enter your email and password to continue."
+      subtitle={next === 'cashvero' ? `${CASHVERO} opens right after you sign in.` : 'Enter your email and password to continue.'}
     >
       <form onSubmit={handleSubmit} className="wpa-form">
         <Field label="Email address" icon={<IoMailOutline />}>
@@ -55,7 +52,7 @@ const Login = () => {
         <SubmitButton loading={loading}>Sign in</SubmitButton>
 
         <div className="wpa-divider">New to WebPoint?</div>
-        <AuthSwitch text="Don't have an account?" to={next === 'services' ? '/register?next=services' : '/register'} link="Create one free" />
+        <AuthSwitch text="Don't have an account?" to={withNext('/register', next)} link="Create one free" />
       </form>
     </AuthShell>
   );

@@ -79,7 +79,7 @@ export default function RecordMoney({ kind: first = 'staff-payment', projectId =
         <Field label="Method"><select value={f.method} onChange={(e) => set('method', e.target.value)}>{Object.entries(METHODS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></Field>
         <Field label="Reference (optional)"><input value={f.reference} maxLength={80} onChange={(e) => set('reference', e.target.value)} placeholder="Transfer or receipt number" /></Field>
         <Field label="Note (optional)" wide><input value={f.note} maxLength={300} onChange={(e) => set('note', e.target.value)} placeholder={kind === 'staff-payment' ? 'e.g. First part, homepage design' : 'What was it for?'} /></Field>
-        {kind === 'staff-payment' && <p className="mo-note is-wide">The team member can read the reference and note. This records a payment you have already made; it does not send money.</p>}
+        {kind === 'staff-payment' && <p className="mo-note is-wide">The team member gets a message and confirms when the money arrives. They can read the reference and note. This records a payment you have already made; it does not send money.</p>}
       </div>}
     </Drawer>
   );

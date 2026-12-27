@@ -101,6 +101,13 @@
 .mo-chart small { display: block; }
 .mo-chart .is-off { opacity: .6; }
 
+/* staff payment: sent, then received or not */
+.mo .mo-state { width: fit-content; margin: 4px 0; padding: 3px 10px; border-radius: 8px; font-size: .79rem; font-weight: 600; background: rgba(252,211,77,.14); color: #fcd34d; }
+.mo .mo-state.is-received { background: rgba(94,226,181,.13); color: var(--m-in); }
+.mo .mo-state.is-missing { background: rgba(252,165,165,.14); color: var(--m-bad); }
+.mo-ask { display: grid; gap: 10px; margin-top: 8px; }
+.mo-ask .mo-actions { justify-content: flex-start; }
+
 /* six months */
 .mo-bars { display: grid; gap: 12px; }
 .mo-bars-head { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .84rem; }

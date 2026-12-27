@@ -18,6 +18,7 @@ import UserAvatar from '../../../components/glass/UserAvatar';
 import Agreement from '../business/Agreement';
 import Progress from '../business/Progress';
 import Payment from '../business/Payment';
+import Cashvero from '../cashvero/Cashvero';
 
 
 const PersonalDashboard = () => {
@@ -31,6 +32,7 @@ const PersonalDashboard = () => {
 
   const tabs = [
     { id: 'overview',         label: 'Overview',        icon: <Ico g="▦" /> },
+    { id: 'my-money',         label: 'Cashvero',      icon: <Ico g="💰" /> },
     { id: 'orders',           label: 'Systems & Trials', icon: <Ico g="🚀" /> },
     { id: 'edit-profile',     label: 'Edit Profile',    icon: <Ico g="✎" /> },
     { id: 'reset-password',   label: 'Change Password', icon: <Ico g="⚿" /> },
@@ -45,6 +47,7 @@ const PersonalDashboard = () => {
   const renderContent = () => {
     switch (activeTab) {
       case 'orders':           return <><MyOrders /><div className="ord sp-divider"><h4 className="sp-subhead">Your plans</h4></div><SystemPlans /></>;
+      case 'my-money':         return <Cashvero />;
       case 'overview':         return <ClientOverview user={user} kind="personal" />;
       case 'edit-profile':     return <ProfileEditor kind="personal" />;
       case 'reset-password':   return <ResetPasswordPage />;

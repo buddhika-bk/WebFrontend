@@ -39,6 +39,7 @@ import ServiceCheckout from './screen/Pages/order/ServiceCheckout';
 import ServiceInvoice from './screen/Pages/order/ServiceInvoice';
 import WebpointOne from './screen/Pages/WebpointOne';
 import WebpointLMS from './screen/Pages/WebpointLMS';
+import CashveroPublic from './screen/Pages/cashvero/CashveroPublic';
 import DigitalSolution from './screen/Pages/DigitalSolution';
 
 import AddRest from './screen/Resturant/AddRest';
@@ -467,6 +468,9 @@ function App() {
             path="/service"
             element={<Service />}
           />
+
+          {/* Free money notebook: what it is and how to start */}
+          <Route path="/cashvero" element={<CashveroPublic />} />
 
           <Route
             path="/webservice"

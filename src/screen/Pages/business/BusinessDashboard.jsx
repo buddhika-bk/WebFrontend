@@ -18,6 +18,7 @@ import Ico from '../../../components/glass/AppIcon';
 import ClientOverview from '../client/ClientOverview';
 import MyProjects, { ProjectLinkBar } from '../client/MyProjects';
 import NotificationBell from '../client/NotificationBell';
+import Cashvero from '../cashvero/Cashvero';
 import UserAvatar from '../../../components/glass/UserAvatar';
 
 
@@ -32,6 +33,7 @@ const BusinessDashboard = () => {
 
   const tabs = [
     { id: 'overview',         label: 'Overview',        icon: <Ico g="▦" /> },
+    { id: 'my-money',         label: 'Cashvero',      icon: <Ico g="💰" /> },
     { id: 'orders',           label: 'Systems & Trials', icon: <Ico g="🚀" /> },
     { id: 'edit-profile',     label: 'Edit Profile',    icon: <Ico g="✎" /> },
     { id: 'reset-password',   label: 'Change Password', icon: <Ico g="⚿" /> },
@@ -47,6 +49,7 @@ const BusinessDashboard = () => {
   const renderContent = () => {
     switch (activeTab) {
       case 'orders':           return <><MyOrders /><div className="ord sp-divider"><h4 className="sp-subhead">Your plans</h4></div><SystemPlans /></>;
+      case 'my-money':         return <Cashvero />;
       case 'overview':         return <ClientOverview user={user} kind="business" />;
       case 'edit-profile':     return <ProfileEditor kind="business" />;
       case 'reset-password':   return <BusinessResetPassword />;

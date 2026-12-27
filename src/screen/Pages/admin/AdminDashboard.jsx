@@ -15,7 +15,7 @@ import TeamChat from './TeamChat';
 import DailyDiary from './DailyDiary';
 import StaffProfile from './StaffProfile';
 import Accounts, { MoneyOverview, ProjectMoney } from './Accounts';
-import MyMoney from './MyMoney';
+import Cashvero from '../cashvero/Cashvero';
 import UserAvatar from '../../../components/glass/UserAvatar';
 import NotificationBell, { TEAM_FILTERS } from '../client/NotificationBell';
 import Attachments, { PendingFiles } from '../../../components/glass/Attachments';
@@ -130,7 +130,7 @@ export default function AdminDashboard() {
     { id:'diary',     icon:<IoBookOutline/>,   label:'Daily Diary',     group:'Team',       team:true },
     { id:'staff',     icon:<FiShield/>,        label:'Staff & Roles',   group:'Team',       admin:true },
     { id:'profile',   icon:<IoPersonCircleOutline/>, label:'My Profile', group:'Account',    team:true },
-    { id:'my-money',  icon:<IoWalletOutline/>, label:'My Money',        group:'Account',    team:true },
+    { id:'my-money',  icon:<IoWalletOutline/>, label:'Cashvero',      group:'Account',    team:true },
   ];
   const navItems = allNav.filter((n) => (n.team ? true : n.admin ? access?.isAdmin : [].concat(n.perm).some(can)));
   useEffect(() => {
@@ -221,7 +221,7 @@ export default function AdminDashboard() {
           {tab==='diary'    && <DailyDiary/>}
           {tab==='profile'  && <StaffProfile access={access}/>}
           {tab==='accounts' && can('accounts.manage') && <Accounts/>}
-          {tab==='my-money' && <MyMoney/>}
+          {tab==='my-money' && <Cashvero/>}
           {navItems.length === 0 && <div className="ord-empty">Your role has no access yet. Ask an admin to give your role permissions.</div>}
         </div>
       </main>

@@ -29,6 +29,7 @@ const columns = [
       ['RestoMaster', '/restomaster'],
       ['ERP System', '/webpoint-one'],
       ['LMS System', '/webpoint-lms'],
+      ['Cashvero (free)', '/cashvero'],
     ],
   },
   {

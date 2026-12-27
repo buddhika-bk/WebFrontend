@@ -24,6 +24,7 @@ import DemoPerfume from './screen/Demo/PerfumeShop';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import AiChat from './components/AiChat/AiChat';
+import TrackVisits from './components/TrackVisits';
 
 import Contact from './screen/Pages/Contact';
 import About from './screen/Pages/About';
@@ -401,6 +402,7 @@ function App() {
     <Router>
 
       <ScrollToTop />
+      <TrackVisits />
 
       <div className="App">
 

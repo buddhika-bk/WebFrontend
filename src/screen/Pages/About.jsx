@@ -23,7 +23,7 @@ import storyImage from '../../assets/story.jpeg';
 const teamMembers = [
   {
     name: 'Buddhika Kaveeja',
-    role: 'CTO & Lead Developer',
+    role: 'Founder & CTO',
     description: 'Leading the technical vision and development of innovative digital solutions. Oversees the engineering team and ensures high-quality code.',
     image: '/images/team/buddhika-kaveeja.png',
     linkedin: 'https://www.linkedin.com/in/buddhika-kaveeja-955166296/',

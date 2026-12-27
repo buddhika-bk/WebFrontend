@@ -16,10 +16,11 @@ import DailyDiary from './DailyDiary';
 import StaffProfile from './StaffProfile';
 import Accounts, { MoneyOverview, ProjectMoney } from './Accounts';
 import Cashvero from '../cashvero/Cashvero';
+import WebsiteTraffic from './WebsiteTraffic';
 import UserAvatar from '../../../components/glass/UserAvatar';
 import NotificationBell, { TEAM_FILTERS } from '../client/NotificationBell';
 import Attachments, { PendingFiles } from '../../../components/glass/Attachments';
-import { IoAttach, IoBookOutline, IoPersonCircleOutline, IoCalculatorOutline, IoWalletOutline } from 'react-icons/io5';
+import { IoStatsChartOutline, IoAttach, IoBookOutline, IoPersonCircleOutline, IoCalculatorOutline, IoWalletOutline } from 'react-icons/io5';
 import { IoShieldCheckmarkOutline as FiShield } from 'react-icons/io5';
 import {
   IoGridOutline as FiGrid, IoCartOutline as FiShoppingCart, IoCubeOutline as FiPackage, IoChatbubbleEllipsesOutline as FiMessageSquare, IoPeopleOutline as FiUsers, IoSearchOutline as FiSearch, IoLogOutOutline as FiLogOut, IoChatbubblesOutline as FiMessageCircle,
@@ -121,6 +122,7 @@ export default function AdminDashboard() {
 
   const allNav = [
     { id:'overview',  icon:<FiGrid/>,          label:'Overview',        perm:['overview.view', 'accounts.manage'] },
+    { id:'traffic',   icon:<IoStatsChartOutline/>, label:'Website Traffic', perm:'traffic.view' },
     { id:'orders',    icon:<FiShoppingCart/>,  label:'Orders & Trials', group:'Sales',      perm:'orders.view' },
     { id:'packages',  icon:<FiPackage/>,       label:'Projects',        group:'Sales',      perm:'packages.view' },
     { id:'accounts',  icon:<IoCalculatorOutline/>, label:'Accounts',    group:'Finance',    perm:'accounts.manage' },
@@ -222,6 +224,7 @@ export default function AdminDashboard() {
           {tab==='profile'  && <StaffProfile access={access}/>}
           {tab==='accounts' && can('accounts.manage') && <Accounts/>}
           {tab==='my-money' && <Cashvero/>}
+          {tab==='traffic'  && can('traffic.view') && <WebsiteTraffic/>}
           {navItems.length === 0 && <div className="ord-empty">Your role has no access yet. Ask an admin to give your role permissions.</div>}
         </div>
       </main>

@@ -254,6 +254,12 @@ export const diaryAPI = {
   filePath: (id, fid)  => `/diary/${id}/files/${fid}`,
 };
 
+/** Website traffic reports (admin, or a role with traffic.view) */
+export const trafficAPI = {
+  report: (params) => api.get('/visits/report', { params }),
+  live:   ()       => api.get('/visits/live'),
+};
+
 // Company accounts (admin, General Manager, Project Manager) and each person's own payments
 export const accountsAPI = {
   summary:     (params)     => api.get('/accounts/summary', { params }),

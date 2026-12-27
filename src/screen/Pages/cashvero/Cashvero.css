@@ -40,6 +40,10 @@
 .sb-first i { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(180,195,255,.6); }
 .sb-first .is-done button { opacity: .65; cursor: default; }
 .sb-first .is-done i { background: var(--m-in); border-color: var(--m-in); color: #062b20; }
+.mo .sb-tried { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; border-color: #f2b632; }
+.sb-tried > div { flex: 1 1 260px; }
+.sb-share { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-top: 14px; border-top: 1px solid var(--m-line); }
+.sb-share p { flex: 1 1 240px; color: var(--m-dim); }
 /* forms */
 .sb-cats { display: grid; gap: 8px; }
 .sb-cats > span { font-size: .8rem; font-weight: 600; color: #cfd8ff; }

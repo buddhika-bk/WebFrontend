@@ -36,7 +36,7 @@ const MORE = [
   { label: 'RestoMaster', path: '/restomaster', logo: 'restomaster', hint: 'Restaurant product' },
   { label: 'Webpoint One', path: '/webpoint-one', logo: 'webpoint-one', hint: 'ERP product' },
   { label: 'LMS System', path: '/webpoint-lms', logo: 'webpoint-lms', hint: 'School product' },
-  { label: 'Cashvero', path: '/cashvero', logo: 'cashvero', hint: 'Free money notebook' },
+  { label: 'Cashvero', path: '/cashvero', logo: 'cashvero', hint: 'Free finance tracker' },
 ];
 
 function Header() {

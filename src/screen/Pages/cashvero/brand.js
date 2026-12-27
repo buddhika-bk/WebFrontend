@@ -23,5 +23,17 @@ export function useOpenCashvero() {
   const { user, loading } = useAuth();
   const type = (user || (loading ? getUser() : null))?.userType;
   const open = useCallback(() => navigate(type ? dashboardFor(type, 'cashvero') : '/register?next=cashvero'), [navigate, type]);
-  return { open, signedIn: !!type };
+  const login = useCallback(() => navigate('/login?next=cashvero'), [navigate]);
+  return { open, login, signedIn: !!type };
 }
+
+// Notes a visitor writes in the "try it" section. They stay in this browser tab until the person saves them in an account.
+const TRY = 'cashvero:try';
+export const TRY_MAX = 8;
+export const readTry = () => {
+  try {
+    const rows = JSON.parse(sessionStorage.getItem(TRY)) || [];
+    return rows.filter((r) => (r.type === 'in' || r.type === 'out') && r.amount > 0 && r.amount <= 1e9 && r.category).slice(0, TRY_MAX);
+  } catch { return []; }
+};
+export const writeTry = (rows) => { try { if (rows.length) sessionStorage.setItem(TRY, JSON.stringify(rows)); else sessionStorage.removeItem(TRY); } catch { /* storage is off: the notes just stay on the page */ } };

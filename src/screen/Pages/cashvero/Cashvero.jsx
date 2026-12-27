@@ -3,7 +3,8 @@ import { IoAdd, IoCheckmark, IoChevronBack, IoChevronForward, IoCreateOutline, I
 import { myMoneyAPI } from '../../services/api';
 import { useAuth } from '../../../context/AuthContext';
 import { Drawer, Field, MonthBars, errText, lkr, niceDay, niceMonth, signed } from '../admin/moneyParts';
-import { CASHVERO, CASHVERO_MARK } from './brand';
+import { CASHVERO, CASHVERO_MARK, readTry, writeTry } from './brand';
+import { ShareCashvero } from './CashveroPublic';
 import './Cashvero.css';
 
 const HOME = { out: ['Food', 'Transport', 'Home', 'Bills', 'Family', 'Health', 'Shopping', 'Education', 'Loan', 'Savings', 'Other'], in: ['Salary', 'Business', 'Gift', 'Loan', 'Other'] };
@@ -248,6 +249,26 @@ function FirstSteps({ d, go }) {
   return <section className="mo-card sb-first"><h3>Start here</h3><ol>{steps.map(([t, done, on]) => <li key={t} className={done ? 'is-done' : ''}><button type="button" onClick={on} disabled={done}><i>{done && <IoCheckmark />}</i>{t}</button></li>)}</ol></section>;
 }
 
+/** Notes written on the website before signing in: save them here, or throw them away */
+function TriedNotes({ today, onSaved, say }) {
+  const [rows, setRows] = useState(readTry); const [busy, setBusy] = useState(false);
+  if (!rows.length) return null;
+  const drop = () => { writeTry([]); setRows([]); };
+  const save = async () => {
+    setBusy(true); let rest = rows;
+    try {
+      // each note leaves the waiting list as soon as it is saved, so a retry never saves it twice
+      while (rest.length) { await myMoneyAPI.addEntry({ ...rest[0], date: today, note: '' }); rest = rest.slice(1); writeTry(rest); }
+      onSaved(`${rows.length} note${rows.length === 1 ? '' : 's'} saved`);
+    } catch (e) { say(errText(e), true); }
+    setRows(rest); setBusy(false);
+  };
+  return (
+    <section className="mo-card sb-tried"><div><h3>Save the notes you wrote on our website?</h3><p>{rows.map((r) => `${r.category} ${r.type === 'in' ? '+' : '−'}${lkr(r.amount)}`).join(', ')}</p></div>
+      <span className="mo-actions"><button type="button" className="mo-btn" disabled={busy} onClick={drop}>No, remove them</button><button type="button" className="mo-btn is-main" disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save them'}</button></span></section>
+  );
+}
+
 /** Cashvero: private income, spending, bills, limits, goals and lending. Only the signed-in person can open it. */
 export default function Cashvero() {
   const { user } = useAuth();
@@ -298,6 +319,8 @@ export default function Cashvero() {
         <img src={CASHVERO_MARK} alt="" width="46" height="46" /><div><h2>{CASHVERO}</h2><p>Your private money notebook</p></div>
         <span className="mo-actions">{d.pin && <button type="button" className="mo-btn is-small" onClick={() => { myMoneyAPI.lock(); setD(null); setState('locked'); }}>Lock now</button>}<button type="button" className="mo-btn is-small" onClick={() => setForm({ kind: 'pin' })}><IoLockClosed /> {d.pin ? 'Change PIN' : 'Set a PIN'}</button></span>
       </header>
+
+      <TriedNotes today={d.today} onSaved={saved} say={say} />
 
       <div className="sb-add"><button type="button" className="is-out" onClick={() => setForm({ kind: 'entry', type: 'out' })}><IoRemove /> I spent</button><button type="button" className="is-in" onClick={() => setForm({ kind: 'entry', type: 'in' })}><IoAdd /> I received</button></div>
 
@@ -350,6 +373,8 @@ export default function Cashvero() {
       </section>}
 
       <p className="sb-private"><IoLockClosed /> Only you can open this page. WebPoint staff have no page that shows it, and your notes are stored encrypted.{!d.pin && ' Set a PIN so it stays closed even if someone else gets into your account.'}</p>
+
+      <div className="sb-share"><p>Know someone who should use {CASHVERO}? It is free for them too. Your notes are never shared.</p><ShareCashvero className="mo-btn" /></div>
 
       {f === 'entry' && <EntryForm entry={it} type={form.type} {...p} />}
       {f === 'bill' && <BillForm item={it} {...p} />}

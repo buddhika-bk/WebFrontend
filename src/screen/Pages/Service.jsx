@@ -26,7 +26,7 @@ import styles from './Services.module.css';
 import { SERVICES, rememberPlan } from '../../data/serviceCatalog';
 import { useUsdLkr, dual, rateLine } from '../../data/fx';
 import FeaturedSystems from '../../components/FeaturedSystems';
-import { CashveroTeaser } from './cashvero/CashveroPublic';
+import { CashveroTeaser, CashveroTry } from './cashvero/CashveroPublic';
 
 const SERVICE_ICONS = {
   website: FiMonitor,
@@ -216,6 +216,7 @@ const Services = () => {
       <FeaturedSystems />
 
       <CashveroTeaser />
+      <CashveroTry />
 
       {/* ═════════════ SERVICES GRID ═════════════ */}
       <section className="wp-section" id="services">

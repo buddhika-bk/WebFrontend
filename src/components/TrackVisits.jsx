@@ -30,7 +30,7 @@ let last = null; // { path, at }: React can run an effect twice in development
 export default function TrackVisits() {
   const { pathname } = useLocation();
   useEffect(() => {
-    if (/^\/(admin|staff)(\/|$)/i.test(pathname) || isTeam()) { firstPage = false; return undefined; }
+    if (/^\/(admin|staff|tango)(\/|$)/i.test(pathname) || isTeam()) { firstPage = false; return undefined; }
     const again = last?.path === pathname && Date.now() - last.at < 500;
     const view = again ? last : { path: pathname, at: Date.now(), id: newId(), s: touchVisit() };
     last = view;

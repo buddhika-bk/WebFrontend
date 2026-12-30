@@ -102,6 +102,9 @@ import './App.css';
 
 // Loaded only when opened: it brings the 3D engine with it
 const DemoJetour = React.lazy(() => import('./screen/Demo/DemoJetour'));
+// Tango Product: a separate business, loaded only when its own pages are opened
+const TangoApp = React.lazy(() => import('./screen/Tango/TangoApp'));
+const TangoAdmin = React.lazy(() => import('./screen/Tango/TangoAdmin'));
 
 
 // ─────────────────────────────────────────────────────────────
@@ -199,7 +202,10 @@ const ROUTES_WITHOUT_LAYOUT = [
   '/democard',
   '/demosaloon',
   '/demophone',
-  '/demojetour'
+  '/demojetour',
+
+  // Tango Product (own logins and design)
+  '/tango'
 ];
 
 
@@ -675,6 +681,17 @@ function App() {
                   <AdminDashboard />
                 </UserDashboardLayout>
               </ProtectedRoute>
+            }
+          />
+
+
+          {/* Tango Product: investors, employees, and WebPoint admins only */}
+          <Route
+            path="/tango/*"
+            element={
+              <React.Suspense fallback={null}>
+                <TangoApp admin={<ProtectedRoute allowedTypes={['admin']}><TangoAdmin /></ProtectedRoute>} />
+              </React.Suspense>
             }
           />
 

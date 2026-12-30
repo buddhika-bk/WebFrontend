@@ -20,7 +20,7 @@ import WebsiteTraffic from './WebsiteTraffic';
 import UserAvatar from '../../../components/glass/UserAvatar';
 import NotificationBell, { TEAM_FILTERS } from '../client/NotificationBell';
 import Attachments, { PendingFiles } from '../../../components/glass/Attachments';
-import { IoStatsChartOutline, IoAttach, IoBookOutline, IoPersonCircleOutline, IoCalculatorOutline, IoWalletOutline } from 'react-icons/io5';
+import { IoStatsChartOutline, IoStorefrontOutline, IoAttach, IoBookOutline, IoPersonCircleOutline, IoCalculatorOutline, IoWalletOutline } from 'react-icons/io5';
 import { IoShieldCheckmarkOutline as FiShield } from 'react-icons/io5';
 import {
   IoGridOutline as FiGrid, IoCartOutline as FiShoppingCart, IoCubeOutline as FiPackage, IoChatbubbleEllipsesOutline as FiMessageSquare, IoPeopleOutline as FiUsers, IoSearchOutline as FiSearch, IoLogOutOutline as FiLogOut, IoChatbubblesOutline as FiMessageCircle,
@@ -131,6 +131,7 @@ export default function AdminDashboard() {
     { id:'team-chat', icon:<FiMessageCircle/>, label:'Team Chat',       group:'Team',       team:true },
     { id:'diary',     icon:<IoBookOutline/>,   label:'Daily Diary',     group:'Team',       team:true },
     { id:'staff',     icon:<FiShield/>,        label:'Staff & Roles',   group:'Team',       admin:true },
+    { id:'tango',     icon:<IoStorefrontOutline/>, label:'Tango Product', group:'Other business', admin:true, to:'/tango/admin' },
     { id:'profile',   icon:<IoPersonCircleOutline/>, label:'My Profile', group:'Account',    team:true },
     { id:'my-money',  icon:<IoWalletOutline/>, label:'Cashvero',      group:'Account',    team:true },
   ];
@@ -157,7 +158,7 @@ export default function AdminDashboard() {
               {n.group && n.group !== navItems[i-1]?.group && <span className="adm-nav-group">{n.group}</span>}
               <button
                 className={`adm-nav-btn ${tab===n.id?'active':''}`}
-                onClick={() => (n.id==='users' ? openUsers() : setTab(n.id))}>
+                onClick={() => (n.to ? navigate(n.to) : n.id==='users' ? openUsers() : setTab(n.id))}>
                 <span className="adm-nav-icon">{n.icon}</span>
                 <span>{n.label}</span>
                 {n.id==='team-chat' && chatUnread>0 && tab!=='team-chat' && <span className="adm-nav-badge">{chatUnread}</span>}

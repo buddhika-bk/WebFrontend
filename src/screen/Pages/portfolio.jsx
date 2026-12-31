@@ -6,12 +6,17 @@ import { GlassBackdrop, SectionHead } from '../../components/glass/Glass';
 import useStartProject from '../../components/useStartProject';
 import { useReveal } from '../../components/glass/motion';
 import SystemLogo from '../../components/SystemLogo';
+import WebpointOneFlagship from '../../components/WebpointOneFlagship';
 import { creative, demos, systems } from '../../data/works';
 import UsdHint from '../../components/UsdHint';
 import styles from './portfolio.module.css';
 
+// Webpoint One is our main system, so it has its own section and stays out of the list below it
+const otherSystems = systems.filter((s) => s.key !== 'one');
+
 const chapters = [
-  { id: 'systems', label: 'Business systems', count: systems.length },
+  { id: 'webpoint-one-flagship', label: 'Webpoint One, our main system', count: 1 },
+  { id: 'systems', label: 'Business systems', count: otherSystems.length },
   { id: 'websites', label: 'Website demos', count: demos.length },
   { id: 'creative', label: 'Creative & marketing', count: creative.length },
 ];
@@ -152,16 +157,19 @@ const Portfolio = () => {
         </div>
       </section>
 
+      {/* ═════════════ WEBPOINT ONE: our main system, on its own ═════════════ */}
+      <WebpointOneFlagship />
+
       {/* ═════════════ SYSTEMS: stacking deck ═════════════ */}
       <section className="wp-section" id="systems">
         <div className="wp-container">
           <SectionHead
             eyebrow="Business systems"
             title={<>Software that runs <span className="wp-grad">the whole day.</span></>}
-            aside="Five products we design, build and support ourselves. Each has its own page with a sample demo."
+            aside="Four more products, each made for one kind of business. Each has its own page with a sample demo."
           />
           <div className={styles.deck}>
-            {systems.map((s, i) => (
+            {otherSystems.map((s, i) => (
               <article key={s.key} className={styles.system} style={{ '--accent': s.accent, '--i': i }}>
                 <div className={styles.sysCopy}>
                   <span className={styles.kind}>{s.kind}</span>

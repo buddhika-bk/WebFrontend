@@ -59,7 +59,7 @@ const timeline = [
   { year: 2022, title: 'Team Expansion', description: 'Expanded to 15+ team members' },
   { year: 2023, title: 'International Clients', description: 'Started serving international clients' },
   { year: 2024, title: 'Award Recognition', description: 'Best Tech Startup Award 2024' },
-  { year: 2025, title: 'New Office', description: 'Opening new headquarters in Malabe' },
+  { year: 2025, title: 'New Office', description: 'Opening our new headquarters' },
 ];
 
 const contacts = [
@@ -350,7 +350,7 @@ const About = () => {
             </div>
             <div className={styles.map}>
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15825.006627732612!2d80.00440334515252!3d7.091541294807006!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae2fbe433c1c2db%3A0x363c2a6f4d5e7778!2sMalabe%2C%20Sri%20Lanka!5e0!3m2!1sen!2s!4v1706181234567!5m2!1sen!2s"
+                src="https://www.google.com/maps?q=Jana+Jaya+City+Mall,+Rajagiriya,+Colombo&output=embed"
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

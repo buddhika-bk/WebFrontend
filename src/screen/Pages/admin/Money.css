@@ -89,7 +89,8 @@
 .mo-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; }
 .mo-search { position: relative; }
 .mo-search svg { position: absolute; left: 13px; top: 13px; color: var(--m-dim); }
-.mo .mo-search input { padding-left: 36px; }
+/* :not() so a page's own input padding (Tango) does not cover the icon */
+.mo .mo-search input:not([type=checkbox]) { padding-left: 36px; }
 .mo-pages { display: flex; justify-content: center; align-items: center; gap: 14px; }
 .mo-chart { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .mo-chart h4 { display: flex; justify-content: space-between; margin: 0 0 6px; padding-bottom: 8px; color: #cfd8ff; font-size: .88rem; border-bottom: 1px solid rgba(140,160,255,.34); }

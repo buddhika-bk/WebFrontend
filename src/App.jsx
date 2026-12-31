@@ -102,6 +102,7 @@ import './App.css';
 
 // Loaded only when opened: it brings the 3D engine with it
 const DemoJetour = React.lazy(() => import('./screen/Demo/DemoJetour'));
+const DemoEnglish = React.lazy(() => import('./screen/Demo/DemoEnglish'));
 // Tango Product: a separate business, loaded only when its own pages are opened
 const TangoApp = React.lazy(() => import('./screen/Tango/TangoApp'));
 const TangoAdmin = React.lazy(() => import('./screen/Tango/TangoAdmin'));
@@ -203,6 +204,7 @@ const ROUTES_WITHOUT_LAYOUT = [
   '/demosaloon',
   '/demophone',
   '/demojetour',
+  '/demoenglish',
 
   // Tango Product (own logins and design)
   '/tango'
@@ -606,6 +608,10 @@ function App() {
           <Route
             path="/demojetour"
             element={<React.Suspense fallback={null}><DemoJetour /></React.Suspense>}
+          />
+          <Route
+            path="/demoenglish"
+            element={<React.Suspense fallback={null}><DemoEnglish /></React.Suspense>}
           />
 
 

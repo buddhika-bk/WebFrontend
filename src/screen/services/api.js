@@ -278,30 +278,33 @@ export const accountsAPI = {
 // Cashvero: private money notes of the signed-in person. After the PIN the server gives a pass that is kept
 // only in this page's memory, so a refresh or sign-out locks it again.
 let moneyPass = null;
+let moneyApi = api;
 const mine = (c = {}) => ({ ...c, headers: moneyPass ? { 'X-Money-Pass': moneyPass } : {} });
 const keepPass = (r) => { moneyPass = r.data.pass || null; return r; };
 export const myMoneyAPI = {
-  get:            (month)    => api.get('/my-money', mine({ params: { month } })),
-  addEntry:       (data)     => api.post('/my-money/entries', data, mine()),
-  editEntry:      (id, data) => api.put(`/my-money/entries/${id}`, data, mine()),
-  removeEntry:    (id)       => api.delete(`/my-money/entries/${id}`, mine()),
-  addSchedule:    (data)     => api.post('/my-money/schedules', data, mine()),
-  editSchedule:   (id, data) => api.put(`/my-money/schedules/${id}`, data, mine()),
-  removeSchedule: (id)       => api.delete(`/my-money/schedules/${id}`, mine()),
-  done:           (id, due)  => api.post(`/my-money/schedules/${id}/done`, { due }, mine()),
-  all:            ()         => api.get('/my-money/entries', mine()),
-  setBudget:      (category, amount) => api.put('/my-money/budgets', { category, amount }, mine()),
-  addGoal:        (data)     => api.post('/my-money/goals', data, mine()),
-  editGoal:       (id, data) => api.put(`/my-money/goals/${id}`, data, mine()),
-  removeGoal:     (id)       => api.delete(`/my-money/goals/${id}`, mine()),
-  moveGoal:       (id, data) => api.post(`/my-money/goals/${id}/move`, data, mine()),
-  addDebt:        (data)     => api.post('/my-money/debts', data, mine()),
-  editDebt:       (id, data) => api.put(`/my-money/debts/${id}`, data, mine()),
-  removeDebt:     (id)       => api.delete(`/my-money/debts/${id}`, mine()),
-  payDebt:        (id, data) => api.post(`/my-money/debts/${id}/pay`, data, mine()),
-  unlock:         (pin)      => api.post('/my-money/unlock', { pin }).then(keepPass),
-  setPin:         (data)     => api.put('/my-money/pin', data).then(keepPass),
-  erase:          ()         => api.delete('/my-money', { data: { confirm: 'DELETE' } }).then(keepPass),
+  get:            (month)    => moneyApi.get('/my-money', mine({ params: { month } })),
+  addEntry:       (data)     => moneyApi.post('/my-money/entries', data, mine()),
+  editEntry:      (id, data) => moneyApi.put(`/my-money/entries/${id}`, data, mine()),
+  removeEntry:    (id)       => moneyApi.delete(`/my-money/entries/${id}`, mine()),
+  addSchedule:    (data)     => moneyApi.post('/my-money/schedules', data, mine()),
+  editSchedule:   (id, data) => moneyApi.put(`/my-money/schedules/${id}`, data, mine()),
+  removeSchedule: (id)       => moneyApi.delete(`/my-money/schedules/${id}`, mine()),
+  done:           (id, due)  => moneyApi.post(`/my-money/schedules/${id}/done`, { due }, mine()),
+  all:            ()         => moneyApi.get('/my-money/entries', mine()),
+  setBudget:      (category, amount) => moneyApi.put('/my-money/budgets', { category, amount }, mine()),
+  addGoal:        (data)     => moneyApi.post('/my-money/goals', data, mine()),
+  editGoal:       (id, data) => moneyApi.put(`/my-money/goals/${id}`, data, mine()),
+  removeGoal:     (id)       => moneyApi.delete(`/my-money/goals/${id}`, mine()),
+  moveGoal:       (id, data) => moneyApi.post(`/my-money/goals/${id}/move`, data, mine()),
+  addDebt:        (data)     => moneyApi.post('/my-money/debts', data, mine()),
+  editDebt:       (id, data) => moneyApi.put(`/my-money/debts/${id}`, data, mine()),
+  removeDebt:     (id)       => moneyApi.delete(`/my-money/debts/${id}`, mine()),
+  payDebt:        (id, data) => moneyApi.post(`/my-money/debts/${id}/pay`, data, mine()),
+  unlock:         (pin)      => moneyApi.post('/my-money/unlock', { pin }).then(keepPass),
+  setPin:         (data)     => moneyApi.put('/my-money/pin', data).then(keepPass),
+  erase:          ()         => moneyApi.delete('/my-money', { data: { confirm: 'DELETE' } }).then(keepPass),
+  // Tango investors open the same notebook with their Tango login; no client given = the WebPoint login again
+  use:            (client = api) => { moneyApi = client; moneyPass = null; },
   lock:           ()         => { moneyPass = null; },
 };
 

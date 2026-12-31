@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="THE English Teacher">
+  <rect width="64" height="64" rx="14" fill="#2438c9"/>
+  <g transform="translate(8 8)" fill="none" stroke-linecap="round" stroke-width="2.6">
+    <path fill="#fff" d="M24 11C18 6.500 10 6 4 7.500V34c6-1.500 13-1 17 1.500L24 43l3-7.500c4-2.500 11-3 17-1.500V7.500C38 6 30 6.500 24 11Z"/>
+    <path stroke="#16205c" d="M24 11v24M9.500 15c3.500-.500 6.500 0 9.500 1.500M9.500 22c3.500-.500 6.500 0 9.500 1.500"/>
+    <path stroke="#ffdf3d" stroke-width="5" d="M29 16.500c3-1.500 6-2 9.500-1.500M29 23.500c3-1.500 6-2 9.500-1.500"/>
+  </g>
+</svg>

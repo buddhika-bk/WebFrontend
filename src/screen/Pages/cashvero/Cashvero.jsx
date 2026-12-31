@@ -70,13 +70,13 @@ function EntryForm({ entry, type, today, cats, onClose, onSaved }) {
   );
 }
 
-function BillForm({ item, today, cats, onClose, onSaved }) {
+function BillForm({ bell, item, today, cats, onClose, onSaved }) {
   const [f, setF] = useState(item || { type: 'out', title: '', amount: '', category: 'Bills', due: today, repeat: 'monthly', note: '' });
   const s = useSave(onSaved);
   const set = (k, v) => { s.setErr(''); setF((x) => ({ ...x, [k]: v, ...(k === 'type' ? { category: v === 'out' ? 'Bills' : cats.in[0] } : {}) })); };
   const submit = (e) => { e.preventDefault(); s.run(() => (item ? myMoneyAPI.editSchedule(item._id, f) : myMoneyAPI.addSchedule(f)), 'Saved'); };
   return (
-    <Drawer title={item ? 'Change this bill' : 'New bill'} sub="Rent, bills, loans, or money you expect. The bell reminds you on the day." onClose={onClose} onSubmit={submit}
+    <Drawer title={item ? 'Change this bill' : 'New bill'} sub={`Rent, bills, loans, or money you expect.${bell ? ' The bell reminds you on the day.' : ''}`} onClose={onClose} onSubmit={submit}
       foot={<Foot s={s} onClose={onClose} extra={item && <button type="button" className="mo-btn is-danger" disabled={s.busy} onClick={() => window.confirm(`Delete “${item.title}”?`) && s.run(() => myMoneyAPI.removeSchedule(item._id), 'Deleted')}>Delete</button>} />}>
       <InOut value={f.type} onChange={(v) => set('type', v)} labels={['I pay', 'I receive']} />
       <div className="mo-form">
@@ -157,7 +157,7 @@ function DebtForm({ item, today, onClose, onSaved }) {
   );
 }
 
-function PinForm({ hasPin, onClose, onSaved }) {
+function PinForm({ bell, hasPin, onClose, onSaved }) {
   const [f, setF] = useState({ current: '', pin: '', again: '' }); const s = useSave(onSaved);
   const input = (k, p = {}) => <input type="password" inputMode="numeric" autoComplete="off" maxLength={12} value={f[k]} onChange={(e) => { s.setErr(''); setF({ ...f, [k]: e.target.value.replace(/\D/g, '') }); }} {...p} />;
   const submit = (e) => {
@@ -173,7 +173,7 @@ function PinForm({ hasPin, onClose, onSaved }) {
         {hasPin && <Field label="Current PIN" wide>{input('current', { autoFocus: true })}</Field>}
         <Field label="New PIN" hint="4 to 12 numbers">{input('pin', { autoFocus: !hasPin })}</Field><Field label="New PIN again">{input('again')}</Field>
       </div>
-      <p className="mo-note"><b>Nobody can reset this PIN, not even WebPoint.</b> If you forget it, the only way back in is to erase your notes and start again. Bill reminders in the bell stop while a PIN is on, because they cannot be read without it.</p>
+      <p className="mo-note"><b>Nobody can reset this PIN, not even WebPoint.</b> If you forget it, the only way back in is to erase your notes and start again.{bell && ' Bill reminders in the bell stop while a PIN is on, because they cannot be read without it.'}</p>
     </Drawer>
   );
 }
@@ -244,7 +244,7 @@ function Spending({ d, onLimits }) {
 }
 
 function FirstSteps({ d, go }) {
-  const steps = [['Write money you received', d.entries.some((e) => e.type === 'in'), () => go('in')], ['Write something you spent', d.entries.some((e) => e.type === 'out'), () => go('out')], ['Add a bill, so you get a reminder', d.schedules.length > 0, () => go('bill')]];
+  const steps = [['Write money you received', d.entries.some((e) => e.type === 'in'), () => go('in')], ['Write something you spent', d.entries.some((e) => e.type === 'out'), () => go('out')], ['Add a bill, so you do not forget it', d.schedules.length > 0, () => go('bill')]];
   if (d.months.slice(0, -1).some((m) => m.in || m.out) || steps.every((s) => s[1])) return null;
   return <section className="mo-card sb-first"><h3>Start here</h3><ol>{steps.map(([t, done, on]) => <li key={t} className={done ? 'is-done' : ''}><button type="button" onClick={on} disabled={done}><i>{done && <IoCheckmark />}</i>{t}</button></li>)}</ol></section>;
 }
@@ -270,7 +270,7 @@ function TriedNotes({ today, onSaved, say }) {
 }
 
 /** Cashvero: private income, spending, bills, limits, goals and lending. Only the signed-in person can open it. */
-export default function Cashvero() {
+export default function Cashvero({ as }) {
   const { user } = useAuth();
   const [tab, setTab] = useState('month');
   const [month, setMonth] = useState('');
@@ -293,7 +293,7 @@ export default function Cashvero() {
   if (!d) return <div className="mo sb"><p className="mo-empty">Loading…</p></div>;
 
   // own category names used before are offered again
-  const type = user?.userType;
+  const type = as || user?.userType;
   const base = type === 'business' ? SHOP : type === 'personal' ? HOME : { ...HOME, in: ['Salary', 'Project payment', ...HOME.in.slice(1)] };
   const used = (t) => [...d.entries, ...d.schedules].filter((e) => e.type === t).map((e) => e.category);
   const cats = { out: [...new Set([...base.out, ...d.budgets.map((b) => b.category), ...used('out')])], in: [...new Set([...base.in, ...used('in')])] };
@@ -301,7 +301,7 @@ export default function Cashvero() {
   const after = round(d.totals.left - d.due.out + d.due.in);
   const [y, m] = thisMonth.split('-').map(Number); const daysLeft = new Date(Date.UTC(y, m, 0)).getUTCDate() - Number(d.today.slice(8)) + 1;
   const late = d.schedules.filter((s) => daysTo(s.due, d.today) <= 0);
-  const p = { today: d.today, cats, onClose: close, onSaved: saved };
+  const p = { bell: !as, today: d.today, cats, onClose: close, onSaved: saved };
   const f = form?.kind; const it = form?.item;
   const openDebts = d.debts.filter((x) => x.paid < x.amount); const doneDebts = d.debts.filter((x) => x.paid >= x.amount);
 

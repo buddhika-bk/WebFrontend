@@ -181,7 +181,7 @@ const RestaurantLogin = () => {
           </div>
           <div className="premium-footer-section">
             <h3>Contact</h3>
-            <p>📍 Malabe, Colombo</p>
+            <p>📍 Jana Jaya City Mall, Rajagiriya, Colombo</p>
             <p>📞 +94 (70) 731-2180</p>
           </div>
         </div>

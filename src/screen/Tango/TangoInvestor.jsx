@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
-import { IoAdd, IoCalendarOutline, IoCashOutline, IoHome, IoHomeOutline, IoKeyOutline, IoLogOutOutline, IoPersonCircle, IoPersonCircleOutline, IoTime, IoTimeOutline, IoTrendingUpOutline, IoWalletOutline } from 'react-icons/io5';
-import { Brand, callAs, Field, niceDay, num, PasswordSheet, rs, Sheet, shift, signOut, Stat, TabBar, useForm, useLoad, Waiting } from './parts';
+import React, { useLayoutEffect, useState } from 'react';
+import { IoAdd, IoCalendarOutline, IoCashOutline, IoHome, IoHomeOutline, IoKeyOutline, IoLogOutOutline, IoPersonCircle, IoPersonCircleOutline, IoTime, IoTimeOutline, IoTrendingUpOutline, IoWallet, IoWalletOutline } from 'react-icons/io5';
+import { myMoneyAPI } from '../services/api';
+import Cashvero from '../Pages/cashvero/Cashvero';
+import { CASHVERO } from '../Pages/cashvero/brand';
+import { Brand, callAs, Field, investorMoney, niceDay, num, PasswordSheet, rs, Sheet, shift, signOut, Stat, TabBar, useForm, useLoad, Waiting } from './parts';
 
 const call = callAs('investor');
 const STATUS = { waiting: 'Waiting for Tango', accepted: 'Accepted', declined: 'Declined', withdrawn: 'Cancelled by you' };
@@ -27,6 +30,7 @@ function MoreSheet({ rules, onSent, onClose }) {
 
 export default function TangoInvestor() {
   const { data: d, error, load } = useLoad(() => call('get', '/investor'), []); const [open, setOpen] = useState(null); const [tab, setTab] = useState('home'); const close = (done) => { setOpen(null); if (done) load(); };
+  useLayoutEffect(() => { myMoneyAPI.use(investorMoney); return () => myMoneyAPI.use(); }, []); // layout: before Cashvero's first load
   const top = <header className="tg-bar"><Brand sub={d?.name || 'Investor'} /></header>;
   if (!d) return <div className="tg tg-app">{top}<main><Waiting error={error} load={load} /></main></div>;
   return (
@@ -43,9 +47,10 @@ export default function TangoInvestor() {
         {d.asks.length > 0 && <section className="tg-card"><h2>My requests</h2><ul className="tg-list">{d.asks.map((a) => <li key={a.id}><div><b>{rs(a.amount)}</b><p>{[a.note, a.answer && `Tango: ${a.answer}`].filter(Boolean).join('. ')}</p><small>{new Date(a.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</small></div><div className="n"><span className={`tg-tag is-${a.status}`}>{STATUS[a.status]}</span>{a.status === 'waiting' && <button type="button" className="tg-link" onClick={() => setOpen(a)}>Cancel</button>}</div></li>)}</ul></section>}
         <section className="tg-card"><h2>Paid to me</h2>{d.payouts.length ? <ul className="tg-list">{d.payouts.map((p) => <li key={p.id}><div><b>{niceDay(p.day)}</b><p>{p.note}</p></div><div className="n"><b>{rs(p.amount)}</b></div></li>)}</ul> : <p className="tg-empty">No profit has been paid yet.</p>}</section>
         </>}
+        {tab === 'money' && <Cashvero as="personal" />}
         {tab === 'me' && <section className="tg-card tg-menu"><h2>{d.name}</h2><button type="button" className="tg-row" onClick={() => setOpen('password')}><i><IoKeyOutline /></i>Change password</button><button type="button" className="tg-row is-out" onClick={() => signOut('investor')}><i><IoLogOutOutline /></i>Log out</button></section>}
       </main>
-      <TabBar label="Tango" value={tab} onChange={(k) => { setTab(k); window.scrollTo(0, 0); }} tabs={[['home', 'Home', IoHomeOutline, IoHome], ['activity', 'Activity', IoTimeOutline, IoTime, d.asks.filter((a) => a.status === 'waiting').length], ['me', 'Account', IoPersonCircleOutline, IoPersonCircle]]} />
+      <TabBar label="Tango" value={tab} onChange={(k) => { setTab(k); window.scrollTo(0, 0); }} tabs={[['home', 'Home', IoHomeOutline, IoHome], ['activity', 'Activity', IoTimeOutline, IoTime, d.asks.filter((a) => a.status === 'waiting').length], ['money', CASHVERO, IoWalletOutline, IoWallet], ['me', 'Account', IoPersonCircleOutline, IoPersonCircle]]} />
       {open === 'more' && <MoreSheet rules={d.rules} onSent={() => setTab('activity')} onClose={close} />}{open === 'password' && <PasswordSheet call={(m, p, x) => call(m, `/investor${p}`, x)} role="investor" onClose={close} />}
       {open?.id && <Sheet danger title="Cancel this request?" sub={rs(open.amount)} save="Yes, cancel it" cancel="Keep it" onClose={close} onSave={() => call('post', `/investor/requests/${open.id}/cancel`)} />}
     </div>

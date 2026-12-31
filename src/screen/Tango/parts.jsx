@@ -17,6 +17,10 @@ export const callAs = (role) => async (method, path, data) => {
   try { return (await axios({ method, url: `${API_BASE_URL}/tango${path}`, data, headers: { Authorization: `Bearer ${store.get(KEY[role])}` } })).data; }
   catch (e) { if (e.response?.status === 401) signOut(role); throw e; }
 };
+// Cashvero with the investor's Tango login
+export const investorMoney = axios.create({ baseURL: `${API_BASE_URL}/tango/investor` });
+investorMoney.interceptors.request.use((c) => { c.headers.Authorization = `Bearer ${store.get(KEY.investor)}`; return c; });
+investorMoney.interceptors.response.use((r) => r, (e) => { if (e.response?.status === 401) signOut('investor'); return Promise.reject(e); });
 export const callAdmin = async (method, path, data) => (await api({ method, url: `/tango/admin${path}`, data })).data;
 export const logIn = async (role, username, password) => { const r = await axios.post(`${API_BASE_URL}/tango/login`, { role, username, password }); setLogin(role, r.data.token); };
 export const errText = (e) => e?.response?.data?.message || 'Could not reach the server. Check your connection and try again.';

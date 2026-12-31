@@ -8,7 +8,7 @@ const ContactProfile = () => {
         whatsapp: '+94706646255',
         email: 'info@webpoint.lk',
         website: 'webpoint.lk',
-        location: 'Malabe, Sri Lanka'
+        location: 'Jana Jaya City Mall, Rajagiriya, Colombo'
     };
 
     // Handle WhatsApp click with auto-generated message

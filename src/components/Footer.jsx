@@ -91,7 +91,7 @@ function Footer() {
             <h4>Contact</h4>
             <ul className={styles.contact}>
               <li>
-                <FiMapPin /> Suncity Tower, Malabe, Colombo.
+                <FiMapPin /> Jana Jaya City Mall, Rajagiriya, Colombo
               </li>
               <li>
                 <FiPhone /> <a href="tel:+94707312180">+94 70 731 2180</a>

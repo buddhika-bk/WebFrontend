@@ -5,12 +5,12 @@ import './DemoEnglish.css';
 /* Sample content. Change the words here; the page below only draws them.
    In `line`, a part written as [text] is the part the highlighter marks. */
 const GRADES = [
-  { n: 6, ink: '#ffe14a', topic: 'Past simple', line: [['The rain stopped.'], ' We went outside.'], note: 'Two short, correct sentences. A strong start.', grammar: 'Present and past simple, plurals, a, an and the', writing: 'Short paragraphs about family, home and school', speaking: 'Introducing yourself and asking simple questions' },
-  { n: 7, ink: '#ffb765', topic: 'Joining words', line: ['The rain stopped, ', ['so'], ' we went outside.'], note: 'One small word joins two ideas.', grammar: 'Joining words, comparing things, going to and will', writing: 'Messages, notes and picture descriptions', speaking: 'Describing people and places' },
-  { n: 8, ink: '#ff9fc6', topic: 'Time clauses', line: [['When the rain stopped,'], ' we ran outside to play cricket.'], note: 'Now the reader knows when, and why you ran.', grammar: 'Past continuous, clauses with when, while and because', writing: 'Friendly letters and short stories', speaking: 'Telling a story from start to end' },
-  { n: 9, ink: '#cdb0ff', topic: 'Past perfect continuous', line: ['We ', ['had been waiting'], ' for an hour when the rain finally stopped.'], note: 'The tense shows what came first.', grammar: 'Past perfect, passive voice, relative clauses', writing: 'Formal letters, emails and notices', speaking: 'Giving an opinion with a reason' },
-  { n: 10, ink: '#86d8ff', topic: 'Third conditional', line: [['If the rain had not stopped,'], ' the match would have been cancelled.'], note: 'You can now write about what never happened.', grammar: 'Conditionals, reported speech, modal verbs', writing: 'Essays, articles and dialogues', speaking: 'Group discussions and short speeches' },
-  { n: 11, ink: '#8fe8a8', topic: 'Complex sentences', line: ['Although the rain had stopped, the captain, ', ['who had been watching the sky,'], ' refused to start the match.'], note: 'Three ideas, one clear sentence. Exam ready.', grammar: 'All tenses revised, complex sentences, punctuation', writing: 'O/L past papers and essays with a time limit', speaking: 'Presenting a topic without reading notes' },
+  { n: 6, ink: '#f8e3a6', topic: 'Past simple', line: [['The rain stopped.'], ' We went outside.'], note: 'Two short, correct sentences. A strong start.', grammar: 'Present and past simple, plurals, a, an and the', writing: 'Short paragraphs about family, home and school', speaking: 'Introducing yourself and asking simple questions' },
+  { n: 7, ink: '#edc059', topic: 'Joining words', line: ['The rain stopped, ', ['so'], ' we went outside.'], note: 'One small word joins two ideas.', grammar: 'Joining words, comparing things, going to and will', writing: 'Messages, notes and picture descriptions', speaking: 'Describing people and places' },
+  { n: 8, ink: '#d9a441', topic: 'Time clauses', line: [['When the rain stopped,'], ' we ran outside to play cricket.'], note: 'Now the reader knows when, and why you ran.', grammar: 'Past continuous, clauses with when, while and because', writing: 'Friendly letters and short stories', speaking: 'Telling a story from start to end' },
+  { n: 9, ink: '#c9dff2', topic: 'Past perfect continuous', line: ['We ', ['had been waiting'], ' for an hour when the rain finally stopped.'], note: 'The tense shows what came first.', grammar: 'Past perfect, passive voice, relative clauses', writing: 'Formal letters, emails and notices', speaking: 'Giving an opinion with a reason' },
+  { n: 10, ink: '#98c1e6', topic: 'Third conditional', line: [['If the rain had not stopped,'], ' the match would have been cancelled.'], note: 'You can now write about what never happened.', grammar: 'Conditionals, reported speech, modal verbs', writing: 'Essays, articles and dialogues', speaking: 'Group discussions and short speeches' },
+  { n: 11, ink: '#6ba3d6', topic: 'Complex sentences', line: ['Although the rain had stopped, the captain, ', ['who had been watching the sky,'], ' refused to start the match.'], note: 'Three ideas, one clear sentence. Exam ready.', grammar: 'All tenses revised, complex sentences, punctuation', writing: 'O/L past papers and essays with a time limit', speaking: 'Presenting a topic without reading notes' },
 ];
 
 /* `at` is the wrong word. `tag` and `more` go into the grammar notes when it is found. */
@@ -53,15 +53,12 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth' });
 const go = (e) => { e.preventDefault(); e.currentTarget.closest('details')?.removeAttribute('open'); jump(e.currentTarget.getAttribute('href').slice(1)); };
 
-/* An open book that is also a speech bubble. The same drawing is in /images/demo/english-teacher-logo.svg */
+/* The client's logo picture, with the name as text so it stays readable at header size. The footer shows the full logo. */
 function Logo() {
   return (
     <span className="et-logo">
-      <svg viewBox="0 0 48 48" aria-hidden="true">
-        <path className="et-book" d="M24 11C18 6.500 10 6 4 7.500V34c6-1.500 13-1 17 1.500L24 43l3-7.500c4-2.500 11-3 17-1.500V7.500C38 6 30 6.500 24 11Z" />
-        <path className="et-spine" d="M24 11v24" /><path className="et-line" d="M9.500 15c3.500-.500 6.500 0 9.500 1.500M9.500 22c3.500-.500 6.500 0 9.500 1.500" /><path className="et-line is-hl" d="M29 16.500c3-1.500 6-2 9.500-1.500M29 23.500c3-1.500 6-2 9.500-1.500" />
-      </svg>
-      <span><b>THE</b> English Teacher</span>
+      <img src="/images/demo/cta-mark.webp" alt="" width="360" height="258" />
+      <span><span>Communication</span><span><b>Technology</b> Academy</span></span>
     </span>
   );
 }
@@ -93,7 +90,7 @@ function Hero() {
             {GRADES.map((g) => (
               <button key={g.n} type="button" style={ink(g.n)} aria-pressed={g.n === n} aria-label={`Grade ${g.n}`} onClick={() => setN(g.n)}>
                 <svg viewBox="0 0 60 190" aria-hidden="true">
-                  <path d="M21 30V15L39 5v25Z" fill="var(--hl)" /><path d="M17 30h26l7 26H10Z" fill="#fff" /><path d="M6 56h48v140H6Z" fill="var(--hl)" /><path d="M6 56h48v9H6Z" fill="#16205c" /><path d="M13 71h6v125h-6Z" fill="#fff" opacity=".55" />
+                  <path d="M21 30V15L39 5v25Z" fill="var(--hl)" /><path d="M17 30h26l7 26H10Z" fill="#fff" /><path d="M6 56h48v140H6Z" fill="var(--hl)" /><path d="M6 56h48v9H6Z" fill="#03204a" /><path d="M13 71h6v125h-6Z" fill="#fff" opacity=".55" />
                 </svg>
                 <span>{g.n}</span>
               </button>
@@ -105,7 +102,7 @@ function Hero() {
   );
 }
 
-/* The logo book as a character. Its feet stand on 0,0. */
+/* The open book from the logo, as a character. Its feet stand on 0,0. */
 function Pal({ cap, pen }) {
   return (
     <g className="et-pal">
@@ -113,8 +110,8 @@ function Pal({ cap, pen }) {
       <path className="et-body" d="M0-80C-12-90-24-90-36-87v55c12-3 24-2 36 5 12-7 24-8 36-5v-55C24-90 12-90 0-80Z" />
       <circle className="et-lens" cx="-14" cy="-62" r="10" /><circle className="et-lens" cx="14" cy="-62" r="10" />
       <path className="et-lens" d="M-4-62h8M-9-42q9 8 18 0" /><g className="et-eyes"><circle cx="-12" cy="-62" r="3.500" /><circle cx="16" cy="-62" r="3.500" /></g>
-      {pen && <path d="M42-62 53-94" stroke="#d3263a" strokeWidth="8" strokeLinecap="round" />}
-      {cap && <path d="M0-114 34-101 0-88-34-101ZM28-100v18" fill="#ffdf3d" stroke="#ffdf3d" strokeWidth="3" strokeLinejoin="round" />}
+      {pen && <path d="M42-62 53-94" stroke="#b47c29" strokeWidth="8" strokeLinecap="round" />}
+      {cap && <path d="M0-114 34-101 0-88-34-101ZM28-100v18" fill="#edc059" stroke="#edc059" strokeWidth="3" strokeLinejoin="round" />}
     </g>
   );
 }
@@ -180,7 +177,7 @@ function MarkIt() {
 const deal = (word) => [...word].map((c) => ({ c, r: Math.random(), used: false })).sort((a, b) => a.r - b.r);
 const say = (word) => { const u = new SpeechSynthesisUtterance(word); u.lang = 'en-GB'; u.rate = .85; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); };
 
-/* Spell a word, climb a step. The logo book is the player. */
+/* Spell a word, climb a step. The book is the player. */
 function Spell() {
   const [at, setAt] = useState(0); const [tiles, setTiles] = useState(() => deal(SPELL[0].word)); const [bad, setBad] = useState(null); const [slips, setSlips] = useState(0);
   const board = useRef(null); const slots = useRef(null);
@@ -241,14 +238,14 @@ function Books() {
   const x = [0, 18, 6, 30, 14, 36]; const w = [380, 350, 362, 318, 336, 290];
   return (
     <svg className="et-books" viewBox="0 0 420 400" role="img" aria-label="Six books in a pile, from Grade 6 at the bottom to Grade 11 at the top">
-      <path d="M0 384h420" stroke="#16205c" strokeWidth="4" strokeLinecap="round" />
+      <path d="M0 384h420" stroke="#03204a" strokeWidth="4" strokeLinecap="round" />
       {GRADES.map((g, i) => (
         <g key={g.n} transform={`translate(${20 + x[i]} ${334 - i * 50})`}>
-          <rect width={w[i]} height="48" rx="6" fill={g.ink} /><path d={`M${w[i] - 74} 7h74v34h-74a17 17 0 0 1 0-34Z`} fill="#fff" /><path d={`M${w[i] - 70} 16h70M${w[i] - 74} 24h74M${w[i] - 70} 32h70`} stroke="#cfd9f7" strokeWidth="2" /><path d="M16 0v48M24 0v48" stroke="#16205c" strokeWidth="2.500" />
-          <text x="44" y="31" fill="#16205c" fontSize="19" fontWeight="600">Grade {g.n}</text>
+          <rect width={w[i]} height="48" rx="6" fill={g.ink} /><path d={`M${w[i] - 74} 7h74v34h-74a17 17 0 0 1 0-34Z`} fill="#fff" /><path d={`M${w[i] - 70} 16h70M${w[i] - 74} 24h74M${w[i] - 70} 32h70`} stroke="#cfdcea" strokeWidth="2" /><path d="M16 0v48M24 0v48" stroke="#03204a" strokeWidth="2.500" />
+          <text x="44" y="31" fill="#03204a" fontSize="19" fontWeight="600">Grade {g.n}</text>
         </g>
       ))}
-      <g fill="none" stroke="#16205c" strokeWidth="6" strokeLinecap="round"><circle cx="164" cy="54" r="25" fill="#fff" fillOpacity=".7" /><circle cx="232" cy="54" r="25" fill="#fff" fillOpacity=".7" /><path d="M189 50q9-9 18 0M139 48l-14-8M257 48l14-8" /></g>
+      <g fill="none" stroke="#03204a" strokeWidth="6" strokeLinecap="round"><circle cx="164" cy="54" r="25" fill="#fff" fillOpacity=".7" /><circle cx="232" cy="54" r="25" fill="#fff" fillOpacity=".7" /><path d="M189 50q9-9 18 0M139 48l-14-8M257 48l14-8" /></g>
     </svg>
   );
 }
@@ -260,13 +257,13 @@ function Join({ grade, setGrade }) {
       <div className="et-wrap et-two">
         <div>
           <h2>Ask for a place</h2>
-          <p className="et-lead">Tell me the grade and a phone number, and I will call you back.</p>
+          <p className="et-lead">Tell us the grade and a phone number, and we will call you back.</p>
           <div className="et-asked">{ASKED.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
         </div>
         {/* shortcut: demo form, sends and keeps nothing. Connect it to the backend when this becomes the real site. */}
         <form className="et-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
           {sent ? (
-            <div role="status"><h3>This is where the request goes out</h3><p>This page is a demo, so nothing was sent or saved. On the real website, the teacher gets the details straight away.</p><button type="button" className="et-btn is-blue" onClick={() => setSent(false)}>Back to the form</button></div>
+            <div role="status"><h3>This is where the request goes out</h3><p>This page is a demo, so nothing was sent or saved. On the real website, the academy gets the details straight away.</p><button type="button" className="et-btn is-blue" onClick={() => setSent(false)}>Back to the form</button></div>
           ) : <>
             <label>Student’s name<input required maxLength={80} autoComplete="off" /></label>
             <label>Grade<select value={grade} onChange={(e) => setGrade(Number(e.target.value))}>{GRADES.map((g) => <option key={g.n} value={g.n}>Grade {g.n}</option>)}</select></label>
@@ -282,10 +279,10 @@ function Join({ grade, setGrade }) {
 export default function DemoEnglish() {
   const [grade, setGrade] = useState(6);
   useEffect(() => {
-    const title = document.title; document.title = 'THE English Teacher | English classes, Grade 6 to 11 | WebPoint.lk demo';
+    const title = document.title; document.title = 'Communication Technology Academy | English classes, Grade 6 to 11 | WebPoint.lk demo';
     const pad = document.body.style.paddingTop; document.body.style.paddingTop = '0'; // the main site leaves room for its own header
     const id = 'et-font'; if (!document.getElementById(id)) {
-      const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&family=Playwrite+GB+S:wght@400&display=swap'; document.head.append(l);
+      const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Lexend:wght@400..700&family=Montserrat:wght@700&family=Playwrite+GB+S:wght@400&display=swap'; document.head.append(l);
     }
     return () => { document.title = title; document.body.style.paddingTop = pad; };
   }, []);
@@ -294,7 +291,7 @@ export default function DemoEnglish() {
     <div className="et">
       <header className="et-nav">
         <div className="et-wrap">
-          <a href="#top" onClick={go} aria-label="THE English Teacher, top of page"><Logo /></a>
+          <a href="#top" onClick={go} aria-label="Communication Technology Academy, top of page"><Logo /></a>
           <nav aria-label="Page">{links}<a className="et-btn is-small" href="#join" onClick={go}>Ask for a place</a></nav>
           <details className="et-menu"><summary>Menu</summary><div>{links}<a href="#join" onClick={go}>Ask for a place</a></div></details>
         </div>
@@ -324,8 +321,8 @@ export default function DemoEnglish() {
           <div className="et-wrap et-two">
             <Books />
             <div>
-              <h2>I read every line my students write</h2>
-              <p>Nobody learns to write by filling in blanks. In my class, students write in every lesson, and I mark the work by hand and give it back the next week.</p>
+              <h2>We read every line our students write</h2>
+              <p>Nobody learns to write by filling in blanks. In our classes, students write in every lesson, and the teacher marks the work by hand and gives it back the next week.</p>
               <p>Classes stay small enough for everyone to speak. Parents get a short note each term about what is going well and what needs practice.</p>
             </div>
           </div>
@@ -351,8 +348,8 @@ export default function DemoEnglish() {
       </main>
       <footer className="et-end">
         <div className="et-wrap">
-          <Logo />
-          <p>This is a design demo by <Link to="/webservice">WebPoint.lk</Link>. The class times, lesson plan and teacher’s words are samples.</p>
+          <img src="/images/demo/cta-logo.webp" alt="Communication Technology Academy" width="800" height="615" loading="lazy" />
+          <p>This is a design demo by <Link to="/webservice">WebPoint.lk</Link>. The class times, lesson plan and wording are samples.</p>
         </div>
       </footer>
     </div>
